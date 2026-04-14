@@ -1,0 +1,17 @@
+# Logs de aplicación
+*.log
+logs/
+backups/
+*.sql.gz
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Variables de entorno (NO commitear)
+.env

@@ -1,0 +1,318 @@
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+
+<html>
+<style type="text/css">
+<!--
+.Estilo1 {color: #FF0000}
+-->
+</style>
+<body>
+<head>
+<script language="javascript" type="application/javascript">
+
+	function alerta(objeto)
+	{
+		if (objeto.value == "")
+		{
+			titulo = objeto.title;
+			alert('Debe seleccionar o ingresar un valor en ' + titulo);
+			objeto.focus();
+		}
+	}
+	
+	function enviar()
+	{
+
+		if (document.getElementById('Identificacion').value == "")
+		{
+			alerta(document.getElementById('Identificaci?n no puede ser vac?a'));
+					return false;
+		}
+		
+		
+		// primero se habilita todos los combos para que no tenga problema para la actualizacion, teniendo en cuenta que en el campo se coloca disabel cuando no se necesita actualizar
+		document.getElementById('Familias_seismil').disabled = ''; // habilitado
+		
+		
+		
+		
+		
+		// segundo y despues de que esten habilitados, se hace el submit
+		document.form1.submit();
+	}
+		
+</script>
+</head>
+
+<?php
+
+session_start();
+
+require_once('Connections/remision.php');
+
+mysql_select_db($database_remision, $remision);
+$editFormAction = "Actualiza_remision_2_seis_mil_familias.php";
+
+
+$query_Recordset1 = "SELECT * FROM tbl_remision as a, tbl_usuario as b WHERE a.Identificacion = b.Identificacion and Id='".$_POST["recordID"]."'";
+$Recordset1 = mysql_query($query_Recordset1, $remision) or die(mysql_error());
+$row_Recordset1 = mysql_fetch_assoc($Recordset1);
+$totalRows_Recordset1 = mysql_num_rows($Recordset1);
+?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>INGRESO DE USUARIOS</title>
+</head>
+<body>
+<p>&nbsp;</p>
+<form action="<?php echo $editFormAction; ?>" method="post" name="form1" id="form1">
+    
+  <table align="center">
+  
+  
+ 
+  
+  
+ 
+    
+   
+   <div align="center"><strong>INGRESO DE REMISIONES</strong></div>
+
+  <table align="center">
+     
+      <tr valign="baseline">
+	  
+       <td width="188" align="right" nowrap="nowrap"><div align="left"><strong>Id:</strong></div></td>
+     
+      <td><input type="text" name="Id" id="Id" value="<?php echo $row_Recordset1['Id']; ?>" readOnly="readOnly" size="10" style="text-transform:uppercase" onKeyUp="javascript:this.value=this.value.toUpperCase();" title="Id"/>
+   </tr>
+     
+	
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Tipo de identificación:</strong></div></td>
+   <td><input type="text" id="Tipo_id" name="Tipo_id" value="<?php echo $row_Recordset1['Tipo_id']; ?>" readonly="readonly" size="10" title="Tipo_id" />
+            
+    </tr>
+	 
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Número de identificaciín:</strong></div></td>
+   <td><input type="text" id="Identificacion" name="Identificacion" value="<?php echo $row_Recordset1['Identificacion']; ?>" readonly="readonly" size="10" title="Identificacion" />
+            
+    </tr>
+	 
+	 
+	 
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Primer nombre:</strong></div></td>
+   <td><input type="text" id="Primer_nombre" name="Primer_nombre" value="<?php echo $row_Recordset1['Primer_nombre']; ?>" readonly="readonly" size="25" title="Primer_nombre" />
+            
+    </tr>
+	 
+	  <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Segundo nombre:</strong></div></td>
+   <td><input type="text" id="Segundo_nombre" name="Segundo_nombre" value="<?php echo $row_Recordset1['Segundo_nombre']; ?>" readonly="readonly" size="25" title="Segundo_nombre" />
+            
+    </tr>
+	
+	
+	  <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Primer apellido:</strong></div></td>
+   <td><input type="text" id="Primer_apellido" name="Primer_apellido" value="<?php echo $row_Recordset1['Primer_apellido']; ?>" readonly="readonly" size="25" title="Primer_apellido" />
+            
+    </tr>
+	
+	<tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Segundo apellido:</strong></div></td>
+   <td><input type="text" id="Segundo_apellido" name="Segundo_apellido" value="<?php echo $row_Recordset1['Segundo_apellido']; ?>" readonly="readonly" size="25" title="Segundo_apellido" />
+    </tr>
+	
+	 
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Sexo:</strong></div></td>
+   <td><input type="text" id="Sexo" name="Sexo" value="<?php echo $row_Recordset1['Sexo']; ?>" readonly="readonly" size="10" title="Sexo" />    
+    </tr>
+	 
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Fecha de nacimiento:</strong></div></td>
+
+          <td><input type="date" id="Fecha_nacimiento" name="Fecha_nacimiento" value="<?php echo $row_Recordset1['Fecha_nacimiento']; ?>" readonly="readonly" onBlur="Fedad(); document.getElementById('Edad').value = Fedad(); " size="25" title="Fecha_nacimiento"/> 
+      </tr> 
+     
+	 
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Identificacion del cotizante:</strong></div></td>
+   <td><input type="text" id="Identificacion_cotizante" name="Identificacion_cotizante" value="<?php echo $row_Recordset1['Identificacion_cotizante']; ?>" readonly="readonly" size="15" title="Identificacion_cotizante" />    
+    </tr>
+	 
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Dirección:</strong></div></td>
+   <td><input type="text" id="Direccion" name="Direccion" value="<?php echo $row_Recordset1['Direccion']; ?>" readonly="readonly" size="30" title="Direccion" />    
+    </tr>
+	 
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Telefono:</strong></div></td>
+   <td><input type="text" id="Telefono" name="Telefono" value="<?php echo $row_Recordset1['Telefono']; ?>" readonly="readonly" size="15" title="Telefono" />    
+    </tr>
+	
+	 <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Celular:</strong></div></td>
+   <td><input type="text" id="Celular" name="Celular" value="<?php echo $row_Recordset1['Celular']; ?>" readonly="readonly" size="15" title="Celular" />    
+    </tr>
+	 
+<tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Barrio:</strong></div></td>
+   <td><input type="text" id="Barrio" name="Barrio" value="<?php echo $row_Recordset1['Barrio']; ?>" readonly="readonly" size="15" title="Barrio" />    
+    </tr>
+
+
+	 
+	 
+   <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Fecha de captación:</strong></div></td>
+
+          <td><input type="date" id="Fecha_visita" name="Fecha_visita" value="<?php echo $row_Recordset1['Fecha_visita']; ?>" readonly="readonly" onBlur="Fedad(); document.getElementById('Edad').value = Fedad(); " size="25" title="Fecha_visita"/> 
+        
+    </tr> 
+  
+  
+   <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Fecha de digitación:</strong></div></td>
+
+          <td><input type="date" id="Fecha_digitacion" name="Fecha_digitacion" value="<?php echo $row_Recordset1['Fecha_digitacion']; ?>" readonly="readonly" onBlur="Fedad(); document.getElementById('Edad').value = Fedad(); " size="25" title="Fecha_digitacion"/> 
+        
+    </tr> 
+  
+  
+       </tr>
+    <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Edad:</strong></div></td>
+      <!--<td><input type="text" id="Edad" readonly="readonly" name="Edad" value="" size="32" title="EDAD" /></td>  -->
+      <td><input type="text" id="Edad" name="Edad" value="<?php echo $row_Recordset1['Edad']; ?>" readonly="readonly" size="10" title="EDAD" />
+      
+    </tr>
+       
+       <tr valign="baseline">
+       <td width="188" align="right" nowrap="nowrap"><div align="left"><strong>Programa:</strong></div></td>
+       <td><input type="text" id="Programa" name="Programa" value="<?php echo $row_Recordset1['Programa']; ?>" readonly="readonly" size="25" title="Programa" />
+	  <!--<td width="208"><select name="Programa" id="Programa" readOnly="readOnly" value="" title="Programa">
+      <option value="Cero caries">Cero caries</option>
+      <option value="Cuidadores">Cuidadores</option>
+      <option value="programa familia">programa familia</option>
+     <option value="<?php echo $row_Recordset1['Programa']; ?>" </option>                     
+      </select>
+        <span class="Estilo1">*</span></td>   -->
+    </tr>
+       
+        <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Institución educativa:</strong></div></td>
+   <td><input type="text" id="Institucion_educativa" name="Institucion_educativa" value="<?php echo $row_Recordset1['Institucion_educativa']; ?>" readonly="readonly" size="25" title="Institucion_educativa" />
+            
+    </tr>
+         <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Grado:</strong></div></td>
+     <td><input type="text" id="Grado" name="Grado" value="<?php echo $row_Recordset1['Grado']; ?>" readonly="readonly" size="10" title="Grado" />
+    </tr>
+	
+	
+	</tr>
+         <tr valign="baseline">
+      <td nowrap="nowrap" align="right"><div align="left"><strong>Regimen:</strong></div></td>
+	  <td><input type="text" id="Regimen" name="Regimen" value="<?php echo $row_Recordset1['Regimen']; ?>" readonly="readonly" size="25" title="Regimen" />
+      
+	  <!-- <td width="208"><select name="Regimen" id="Regimen" readOnly="readOnly" title="REGIMEN">
+      <option value="Contributivo">Contributivo</option>
+      <option value="Subsidiado">Subsidiado</option>
+      <option value="Pobre sin subsidio">Pobre sin subsidio</option>
+      <option value="Especial">Especial</option>
+      <option value="Particular">Particular</option>
+	   <option value="<?php echo $row_Recordset1['Regimen']; ?>" </option>   
+            </select>
+        <span class="Estilo1">*</span></td>   -->
+    </tr>
+	
+
+	
+	    <tr valign="baseline">
+     <td nowrap="nowrap" align="right"><div align="left"><strong>Aseguradora:</strong></div></td>
+           <td><input type="text" id="Aseguradora" name="Aseguradora" value="<?php echo $row_Recordset1['Aseguradora']; ?>" readonly="readonly" size="25" title="Aseguradora" />
+		   <!--<?php  
+           //   $consulta= "SELECT * FROM EPS order by nombre_eps asc";
+            //  $resultado = mysql_query($consulta) or die('La consulta fall&oacute;: ' . mysql_error());
+			 // echo " <option value=\"".$row_Recordset1['Aseguradora']."\">".$row_Recordset1['Aseguradora']."</option>\n";
+             // while($linea = mysql_fetch_array($resultado)){ 
+		     // echo " <option value=\"".$linea[1]."\">".$linea[1]."</option>\n";
+			 //  } 
+			 // ?>  
+			  
+      </select> 
+        <span class="Estilo1">*</span>   </td>   
+    -->
+   </tr>
+	   
+	   
+	   </table>
+       
+	   <P>
+	   
+       <td nowrap="nowrap" align="center"> <div align="center" class="Estilo2"><B>PROGRAMA 6000 FAMILIAS</B></div></td>
+ <table align="center">
+    	   <P>
+		   	   <P>
+			   	   <P>
+
+	  
+	    <tr valign="baseline">
+        <td nowrap="nowrap" align="right"><div align="left">6000 Familias:</div></td>
+		<td>
+      <select onChange="('<?php echo date("Y-m-d"); ?>'); document.getElementById('F_Familias_seismil').value= '<?php echo date("Y-m-d"); ?>';" name="Familias_seismil" id="Familias_seismil" <?php if (trim($row_Recordset1['Familias_seismil']) == "" or trim($row_Recordset1['Familias_seismil']) == "Atendido" or trim($row_Recordset1['Familias_seismil']) == "Fallecido" or trim($row_Recordset1['Familias_seismil']) == "No aplica" or trim($row_Recordset1['Familias_seismil']) == "Renuente" or trim($row_Recordset1['Familias_seismil']) == "Teléfono fuera de servicio") echo "disabled='disabled'" ; else echo "";?> value="<?php echo $row_Recordset1['Familias_seismil']; ?>"   title="Familias_seismil"> 
+	  
+	  <?php  
+              $consulta= "SELECT * FROM Remision_secretaria order by descripcion asc";
+              $resultado = mysql_query($consulta) or die('La consulta fall&oacute;: ' . mysql_error());
+              echo " <option value=\"".$row_Recordset1['Familias_seismil']."\">".$row_Recordset1['Familias_seismil']."</option>\n";
+			  while($linea = mysql_fetch_array($resultado)){ 
+		       echo " <option value=\"".$linea[1]."\">".$linea[1]."</option>\n";		
+              } 
+			  ?> 
+      </select> 
+      
+	 <td nowrap="nowrap" align="=right"> <div align="left"> <strong>Fecha:</strong> </div></td>
+      <td> <input type="date" id="F_Familias_seismil" name="F_Familias_seismil" readonly=readonly <?php if (trim($row_Recordset1['Familias_seismil']) == "") echo "disabled='disabled'"; else echo ""; ?> value ="<?php echo $row_Recordset1['F_Familias_seismil']; ?>" size="32" style="text-transform:uppercase" onkeyup="javascript:this.value=this.value.toUpperCarse();" title="Fecha Familias_seismil" />
+      <span class="Estilo1"></span></td>
+	 
+  </tr>	  
+	  
+	  
+  
+	     <tr valign="baseline">	  
+  <td nowrap="nowrap" align="=right"> <div align="left"> <strong>Observaciones:</strong> </div></td>
+      
+	  <td> <textarea input id="Observacion_seis_mil_familias" name="Observacion_seis_mil_familias" value="<?php echo $row_Recordset1['Observacion_seis_mil_familias']; ?>" cols="65" rows="5" size="70" maxlength="255" title="Observacion_seis_mil_familias"> <?php echo $row_Recordset1['Observacion_seis_mil_familias'];?> </textarea>
+		
+		
+	 </td>
+     
+  </tr>  
+
+  
+      
+	   
+	   
+	
+ <tr valign="baseline">
+      <td nowrap="nowrap" align="right">&nbsp;</td>
+    
+  <td><input type="button" onClick="enviar()" value="ACTUALIZAR REGISTRO" />    </tr>
+  </table>
+  <input type="hidden" name="MM_insert" value="form1" />
+</form>
+  <p><a href="Principal.php">principal</a></p>
+
+</body>
+</html>
+<?php
+mysql_free_result($Recordset1);
+?>
+

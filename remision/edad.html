@@ -1,0 +1,18 @@
+<html>
+<script language="JavaScript">
+function edad(Fecha){
+fecha = new Date(Fecha)
+hoy = new Date()
+ed = parseInt((hoy -fecha)/365/24/60/60/1000)
+document.getElementById('pepe').value = "tienes " + ed + " años"
+}
+</script>
+</head>
+
+<body>
+
+<input type="text" id="campo1" name="campo1"/>
+<input type="text" name="campo2" id="pepe" />
+<input type="button" onClick="edad(document.getElementById('campo1').value)">
+</body>
+</html>

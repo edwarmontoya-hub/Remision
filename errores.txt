@@ -1,0 +1,3 @@
+Illuminate\Routing\Exceptions\UrlGenerationException
+vendor\laravel\framework\src\Illuminate\Routing\Exceptions\UrlGenerationException.php:35
+Missing required parameter for [Route: usuarios.show] [URI: usuarios/{id}] [Missing parameter: id].

@@ -1,0 +1,4 @@
+Warning: Undefined array key "Tipo_id" in C:\xampp\htdocs\Remisiones\Ingreso_exitoso_remision.php on line 75
+El registro ya se encuentra insertado
+
+Principal
